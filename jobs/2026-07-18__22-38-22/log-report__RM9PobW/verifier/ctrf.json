@@ -1,0 +1,50 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 3,
+            "passed": 2,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1784394507.0762775,
+            "stop": 1784394507.0973992
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_report_exists",
+                "status": "passed",
+                "duration": 0.00030824999976175604,
+                "start": 1784394507.085338,
+                "stop": 1784394507.0858443,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_report_is_valid_json_with_required_keys",
+                "status": "passed",
+                "duration": 0.000271666999651643,
+                "start": 1784394507.0859773,
+                "stop": 1784394507.0864592,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_report_values_are_correct",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0005688340006599901,
+                "start": 1784394507.0865777,
+                "stop": 1784394507.0972462,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_report_values_are_correct():\n        data = json.loads(REPORT_PATH.read_text())\n        expected = _compute_expected()\n    \n>       assert data.get(\"total_requests\") == expected[\"total_requests\"], (\n            f\"total_requests: expected {expected['total_requests']}, got {data.get('total_requests')}\"\n        )\nE       AssertionError: total_requests: expected 6, got 7\nE       assert 7 == 6\nE        +  where 7 = <built-in method get of dict object at 0xffff924fa880>('total_requests')\nE        +    where <built-in method get of dict object at 0xffff924fa880> = {'top_path': '/index.html', 'total_requests': 7, 'unique_ips': 3}.get\n\n/tests/test_outputs.py:46: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}
